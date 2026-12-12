@@ -136,13 +136,11 @@ uv pip install openai requests matplotlib ipykernel jupyter
 
 After running the notebook, static PNG charts and data exports are saved to `benchmark_outputs/` and embedded directly in the notebook for GitHub preview.
 
-*(Optional: Once you run the notebook and commit `benchmark_outputs/`, uncomment the lines below to display your charts directly in this README.)*
-
-```markdown
 ![Objective Accuracy vs. Multi-Jury Score](benchmark_outputs/chart1_objective_vs_jury.png)
+
 ![Judge × Competitor Heatmap](benchmark_outputs/chart2_judge_heatmap.png)
+
 ![Local Efficiency Frontier](benchmark_outputs/chart3_efficiency_frontier.png)
-```
 
 ## Limitations & Future Work
 
