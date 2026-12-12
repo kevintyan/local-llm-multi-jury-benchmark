@@ -89,7 +89,7 @@ ollama list
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/local-llm-multi-jury-benchmark.git
+git clone https://github.com/kevintyan/local-llm-multi-jury-benchmark.gitlocal-llm-multi-jury-benchmark.git
 cd local-llm-multi-jury-benchmark
 ```
 
