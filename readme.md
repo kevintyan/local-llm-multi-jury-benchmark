@@ -134,7 +134,39 @@ uv pip install openai requests matplotlib ipykernel jupyter
 
 ## Results & Visualizations
 
-After running the notebook, static PNG charts and data exports are saved to `benchmark_outputs/` and embedded directly in the notebook for GitHub preview.
+### Combined Benchmark Leaderboard
+
+**Generated Question (`llama3.2:3b`):**
+> If you were given the ability to witness and record a single pivotal moment from human history, what would it be and why?
+
+**Active Jury Panel:** `qwen2.5:3b`, `gemma2:2b`, `phi3:3.8b`
+
+| Rank | Model | Composite (/100) | Objective Acc | Peer Avg (/10) | Judge StdDev | Self-Bias Δ | Concise | Latency (s) | Speed (tok/s) |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | `llama3.2:3b` | **56.6** | 40.0% (2/5) | 7.33 | ±1.89 | N/A | OVER | 57.34 | 3.49 |
+| 2 | `phi3:3.8b` | **55.0** | 20.0% (1/5) | 9.00 | ±0.47 | -1.00 | OVER | 99.88 | 2.00 |
+| 3 | `smollm2:1.7b` | **51.6** | 40.0% (2/5) | 6.33 | ±1.70 | N/A | OVER | 40.17 | 4.98 |
+| 4 | `qwen2.5:3b` | **50.0** | 20.0% (1/5) | 8.00 | ±0.94 | -1.00 | OVER | 42.47 | 4.71 |
+| 5 | `gemma2:2b` | **40.0** | 40.0% (2/5) | 4.00 | ±1.70 | +1.00 | OVER | 63.82 | 3.13 |
+
+### Objective Mini-Suite Breakdown
+
+| Model | Logic | Arithmetic | Code Trace | Instruction | Strict JSON | Accuracy | Avg Latency (s) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `phi3:3.8b` | PASS | FAIL | FAIL | FAIL | FAIL | **20.0%** (1/5) | 24.82 |
+| `smollm2:1.7b` | PASS | FAIL | FAIL | FAIL | PASS | **40.0%** (2/5) | 4.45 |
+| `qwen2.5:3b` | FAIL | FAIL | FAIL | FAIL | PASS | **20.0%** (1/5) | 6.64 |
+| `llama3.2:3b` | FAIL | FAIL | FAIL | PASS | PASS | **40.0%** (2/5) | 6.08 |
+| `gemma2:2b` | PASS | FAIL | PASS | FAIL | FAIL | **40.0%** (2/5) | 5.80 |
+
+### Key Findings
+
+- **Objective vs. Subjective Split:** `phi3:3.8b` earned the highest jury consensus (`9.00/10`, lowest variance at `±0.47`), but `llama3.2:3b` edged ahead in the composite score (`56.6` vs. `55.0`) due to higher objective accuracy (`40%` vs. `20%`).
+- **Speed vs. Quality Tradeoff:** `smollm2:1.7b` (`4.98 tok/s`, `40.17s`) and `qwen2.5:3b` (`4.71 tok/s`, `42.47s`) were more than **2× faster** on CPU than `phi3:3.8b` (`2.00 tok/s`, `99.88s`), making `qwen2.5:3b` (`8.00/10` peer avg) a strong local throughput-to-quality option.
+- **Small-Judge Variance & Self-Bias:** Judge disagreement was highest on `llama3.2:3b` (`±1.89`, receiving `6/10` from two judges and `10/10` from `phi3:3.8b`). Self-preference bias was mixed rather than uniformly positive: `gemma2:2b` rated itself higher than peers (`+1.00`), while both `phi3:3.8b` and `qwen2.5:3b` rated themselves lower (`-1.00`).
+- **Prompt-Chaining Artifact (`Concise: OVER`):** The question generator (`llama3.2:3b`) dropped the `2–3 sentences max` constraint from the generated prompt, causing all 5 competitors to exceed 3 sentences and hit the `200`-token cutoff. Full model responses and per-judge critiques are preserved inside `local_llm_multi_jury_benchmark.ipynb`.
+
+### Visualizations
 
 ![Objective Accuracy vs. Multi-Jury Score](benchmark_outputs/chart1_objective_vs_jury.png)
 
